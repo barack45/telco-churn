@@ -26,4 +26,4 @@ Before that clean run, `uv run pytest` on Windows produced no output. The proces
 
 The clean run reproduces the environment, the pinned CSV, and the inspection. It does not reproduce a trained model. There is still no train/test split, no preprocessing pipeline, no hyperparameters, and no file under `models/`.
 
-GitHub CLI is not logged in on this machine (`gh auth login` has not been run), so the onboarding change is committed locally on `docs/project-onboarding` and the review text is in `evidence/tp01/pull_request.md`. Push the branch and open the pull request after `gh auth login`.
+The onboarding change is the pull request https://github.com/barack45/telco-churn/pull/1. Its text is also in `evidence/tp01/pull_request.md`. I completed the exercise alone, so that text is my verification and my answer, not a review written by another student.
