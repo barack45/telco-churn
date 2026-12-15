@@ -1,0 +1,4 @@
+# Some school and corporate networks replace TLS certificates. uv's bundled
+# store then reports UnknownIssuer. The operating-system store already trusts
+# that network, so use it. Machines that do not intercept TLS are unaffected.
+system-certs = true

@@ -1,0 +1,24 @@
+[project]
+name = "telco-churn"
+version = "0.1.0"
+description = "Reproducible inspection of the IBM Telco customer churn snapshot."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+]
+
+[project.scripts]
+inspect-telco = "telco_churn.dataset:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

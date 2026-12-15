@@ -1,0 +1,408 @@
+{
+  "data_and_dependency_match": true,
+  "compared_before": {
+    "source": {
+      "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+      "size_bytes": 970457,
+      "matches_pinned_snapshot": true
+    },
+    "environment": {
+      "python_version": "3.12.16",
+      "python": "3.12.16 (main, Dec  1 2026, 16:01:46) [MSC v.1944 64 bit (AMD64)]",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "telco_churn": "0.1.0"
+    },
+    "dataset": {
+      "n_rows": 7043,
+      "n_columns": 21,
+      "columns": [
+        {
+          "name": "customerID",
+          "dtype": "str"
+        },
+        {
+          "name": "gender",
+          "dtype": "str"
+        },
+        {
+          "name": "SeniorCitizen",
+          "dtype": "int64"
+        },
+        {
+          "name": "Partner",
+          "dtype": "str"
+        },
+        {
+          "name": "Dependents",
+          "dtype": "str"
+        },
+        {
+          "name": "tenure",
+          "dtype": "int64"
+        },
+        {
+          "name": "PhoneService",
+          "dtype": "str"
+        },
+        {
+          "name": "MultipleLines",
+          "dtype": "str"
+        },
+        {
+          "name": "InternetService",
+          "dtype": "str"
+        },
+        {
+          "name": "OnlineSecurity",
+          "dtype": "str"
+        },
+        {
+          "name": "OnlineBackup",
+          "dtype": "str"
+        },
+        {
+          "name": "DeviceProtection",
+          "dtype": "str"
+        },
+        {
+          "name": "TechSupport",
+          "dtype": "str"
+        },
+        {
+          "name": "StreamingTV",
+          "dtype": "str"
+        },
+        {
+          "name": "StreamingMovies",
+          "dtype": "str"
+        },
+        {
+          "name": "Contract",
+          "dtype": "str"
+        },
+        {
+          "name": "PaperlessBilling",
+          "dtype": "str"
+        },
+        {
+          "name": "PaymentMethod",
+          "dtype": "str"
+        },
+        {
+          "name": "MonthlyCharges",
+          "dtype": "float64"
+        },
+        {
+          "name": "TotalCharges",
+          "dtype": "str"
+        },
+        {
+          "name": "Churn",
+          "dtype": "str"
+        }
+      ],
+      "target": {
+        "column": "Churn",
+        "counts": {
+          "No": 5174,
+          "Yes": 1869
+        },
+        "proportions": {
+          "No": 0.73463,
+          "Yes": 0.26537
+        },
+        "majority_class": "No",
+        "majority_proportion": 0.73463
+      },
+      "duplicate_customer_id_count": 0,
+      "duplicate_customer_id_definition": "Number of rows whose customerID already appeared on an earlier row. Zero means every customerID is unique.",
+      "n_unique_customer_ids": 7043,
+      "missing_value_counts": {
+        "customerID": 0,
+        "gender": 0,
+        "SeniorCitizen": 0,
+        "Partner": 0,
+        "Dependents": 0,
+        "tenure": 0,
+        "PhoneService": 0,
+        "MultipleLines": 0,
+        "InternetService": 0,
+        "OnlineSecurity": 0,
+        "OnlineBackup": 0,
+        "DeviceProtection": 0,
+        "TechSupport": 0,
+        "StreamingTV": 0,
+        "StreamingMovies": 0,
+        "Contract": 0,
+        "PaperlessBilling": 0,
+        "PaymentMethod": 0,
+        "MonthlyCharges": 0,
+        "TotalCharges": 0,
+        "Churn": 0
+      },
+      "whitespace_only_counts": {
+        "customerID": 0,
+        "gender": 0,
+        "SeniorCitizen": 0,
+        "Partner": 0,
+        "Dependents": 0,
+        "tenure": 0,
+        "PhoneService": 0,
+        "MultipleLines": 0,
+        "InternetService": 0,
+        "OnlineSecurity": 0,
+        "OnlineBackup": 0,
+        "DeviceProtection": 0,
+        "TechSupport": 0,
+        "StreamingTV": 0,
+        "StreamingMovies": 0,
+        "Contract": 0,
+        "PaperlessBilling": 0,
+        "PaymentMethod": 0,
+        "MonthlyCharges": 0,
+        "TotalCharges": 11,
+        "Churn": 0
+      },
+      "blank_in_raw_text_counts": {
+        "customerID": 0,
+        "gender": 0,
+        "SeniorCitizen": 0,
+        "Partner": 0,
+        "Dependents": 0,
+        "tenure": 0,
+        "PhoneService": 0,
+        "MultipleLines": 0,
+        "InternetService": 0,
+        "OnlineSecurity": 0,
+        "OnlineBackup": 0,
+        "DeviceProtection": 0,
+        "TechSupport": 0,
+        "StreamingTV": 0,
+        "StreamingMovies": 0,
+        "Contract": 0,
+        "PaperlessBilling": 0,
+        "PaymentMethod": 0,
+        "MonthlyCharges": 0,
+        "TotalCharges": 11,
+        "Churn": 0
+      },
+      "check_definitions": {
+        "missing_value_counts": "pandas isna() after the default read_csv.",
+        "whitespace_only_counts": "astype('string'), strip, then equals empty, on the default read. Missing values are not counted.",
+        "blank_in_raw_text_counts": "Empty or whitespace-only cells when every field is kept as text and default NA conversion is disabled."
+      },
+      "observations": [
+        "TotalCharges has 11 empty or whitespace-only value(s) and was read as str. pandas isna() does not count those cells, because a blank string is not a missing value. A charge column stays text when any cell is non-numeric.",
+        "All 11 whitespace TotalCharges rows have tenure 0. They are customers with no bill yet, which is different from a charge that was lost at random."
+      ]
+    }
+  },
+  "compared_after": {
+    "source": {
+      "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+      "size_bytes": 970457,
+      "matches_pinned_snapshot": true
+    },
+    "environment": {
+      "python_version": "3.12.16",
+      "python": "3.12.16 (main, Dec  1 2026, 16:01:46) [MSC v.1944 64 bit (AMD64)]",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "telco_churn": "0.1.0"
+    },
+    "dataset": {
+      "n_rows": 7043,
+      "n_columns": 21,
+      "columns": [
+        {
+          "name": "customerID",
+          "dtype": "str"
+        },
+        {
+          "name": "gender",
+          "dtype": "str"
+        },
+        {
+          "name": "SeniorCitizen",
+          "dtype": "int64"
+        },
+        {
+          "name": "Partner",
+          "dtype": "str"
+        },
+        {
+          "name": "Dependents",
+          "dtype": "str"
+        },
+        {
+          "name": "tenure",
+          "dtype": "int64"
+        },
+        {
+          "name": "PhoneService",
+          "dtype": "str"
+        },
+        {
+          "name": "MultipleLines",
+          "dtype": "str"
+        },
+        {
+          "name": "InternetService",
+          "dtype": "str"
+        },
+        {
+          "name": "OnlineSecurity",
+          "dtype": "str"
+        },
+        {
+          "name": "OnlineBackup",
+          "dtype": "str"
+        },
+        {
+          "name": "DeviceProtection",
+          "dtype": "str"
+        },
+        {
+          "name": "TechSupport",
+          "dtype": "str"
+        },
+        {
+          "name": "StreamingTV",
+          "dtype": "str"
+        },
+        {
+          "name": "StreamingMovies",
+          "dtype": "str"
+        },
+        {
+          "name": "Contract",
+          "dtype": "str"
+        },
+        {
+          "name": "PaperlessBilling",
+          "dtype": "str"
+        },
+        {
+          "name": "PaymentMethod",
+          "dtype": "str"
+        },
+        {
+          "name": "MonthlyCharges",
+          "dtype": "float64"
+        },
+        {
+          "name": "TotalCharges",
+          "dtype": "str"
+        },
+        {
+          "name": "Churn",
+          "dtype": "str"
+        }
+      ],
+      "target": {
+        "column": "Churn",
+        "counts": {
+          "No": 5174,
+          "Yes": 1869
+        },
+        "proportions": {
+          "No": 0.73463,
+          "Yes": 0.26537
+        },
+        "majority_class": "No",
+        "majority_proportion": 0.73463
+      },
+      "duplicate_customer_id_count": 0,
+      "duplicate_customer_id_definition": "Number of rows whose customerID already appeared on an earlier row. Zero means every customerID is unique.",
+      "n_unique_customer_ids": 7043,
+      "missing_value_counts": {
+        "customerID": 0,
+        "gender": 0,
+        "SeniorCitizen": 0,
+        "Partner": 0,
+        "Dependents": 0,
+        "tenure": 0,
+        "PhoneService": 0,
+        "MultipleLines": 0,
+        "InternetService": 0,
+        "OnlineSecurity": 0,
+        "OnlineBackup": 0,
+        "DeviceProtection": 0,
+        "TechSupport": 0,
+        "StreamingTV": 0,
+        "StreamingMovies": 0,
+        "Contract": 0,
+        "PaperlessBilling": 0,
+        "PaymentMethod": 0,
+        "MonthlyCharges": 0,
+        "TotalCharges": 0,
+        "Churn": 0
+      },
+      "whitespace_only_counts": {
+        "customerID": 0,
+        "gender": 0,
+        "SeniorCitizen": 0,
+        "Partner": 0,
+        "Dependents": 0,
+        "tenure": 0,
+        "PhoneService": 0,
+        "MultipleLines": 0,
+        "InternetService": 0,
+        "OnlineSecurity": 0,
+        "OnlineBackup": 0,
+        "DeviceProtection": 0,
+        "TechSupport": 0,
+        "StreamingTV": 0,
+        "StreamingMovies": 0,
+        "Contract": 0,
+        "PaperlessBilling": 0,
+        "PaymentMethod": 0,
+        "MonthlyCharges": 0,
+        "TotalCharges": 11,
+        "Churn": 0
+      },
+      "blank_in_raw_text_counts": {
+        "customerID": 0,
+        "gender": 0,
+        "SeniorCitizen": 0,
+        "Partner": 0,
+        "Dependents": 0,
+        "tenure": 0,
+        "PhoneService": 0,
+        "MultipleLines": 0,
+        "InternetService": 0,
+        "OnlineSecurity": 0,
+        "OnlineBackup": 0,
+        "DeviceProtection": 0,
+        "TechSupport": 0,
+        "StreamingTV": 0,
+        "StreamingMovies": 0,
+        "Contract": 0,
+        "PaperlessBilling": 0,
+        "PaymentMethod": 0,
+        "MonthlyCharges": 0,
+        "TotalCharges": 11,
+        "Churn": 0
+      },
+      "check_definitions": {
+        "missing_value_counts": "pandas isna() after the default read_csv.",
+        "whitespace_only_counts": "astype('string'), strip, then equals empty, on the default read. Missing values are not counted.",
+        "blank_in_raw_text_counts": "Empty or whitespace-only cells when every field is kept as text and default NA conversion is disabled."
+      },
+      "observations": [
+        "TotalCharges has 11 empty or whitespace-only value(s) and was read as str. pandas isna() does not count those cells, because a blank string is not a missing value. A charge column stays text when any cell is non-numeric.",
+        "All 11 whitespace TotalCharges rows have tenure 0. They are customers with no bill yet, which is different from a charge that was lost at random."
+      ]
+    }
+  },
+  "not_required_to_match": {
+    "before_platform": "Windows-11-10.0.26300-SP0",
+    "after_platform": "Windows-11-10.0.26300-SP0"
+  },
+  "notes": [
+    "Source hash, table statistics, Python version, and pandas/numpy selections match after the environment was recreated from uv.lock.",
+    "generated_at is run-specific and is not part of the comparison.",
+    "platform matches because both runs used the same machine. Another computer can differ here while the data and package versions stay the same."
+  ]
+}

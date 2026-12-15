@@ -1,0 +1,37 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Local environments and recreation backups. Recreate with `uv sync --locked`.
+.venv/
+.venv*/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+*.pem
+credentials.json
+
+# Original snapshot. Download it and verify the hash in references/data_source.md.
+data/raw/*
+!data/raw/.gitkeep
+
+# Derived tables are produced by later steps. Do not commit them as source data.
+data/interim/
+data/processed/
+
+# Fitted pipelines and other serialized models (TP02 outputs, not source code).
+models/
+
+# Plots can be large. The inspection JSON report stays tracked on purpose.
+reports/figures/
+
+# Incomplete downloads
+*.partial
