@@ -27,11 +27,16 @@ data/raw/*
 data/interim/
 data/processed/
 
-# Fitted pipelines and other serialized models (TP02 outputs, not source code).
-models/
+# Local model experiments stay out of Git. The selected pipeline and its
+# training record are the submitted artifact.
+models/*
+!models/selected_pipeline.joblib
+!models/training_record.json
 
 # Plots can be large. The inspection JSON report stays tracked on purpose.
 reports/figures/
+reports/reload_batch.csv
+reports/reload_loaded_predictions.csv
 
 # Incomplete downloads
 *.partial

@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "positive_label": "Yes",
+  "negative_label": "No",
+  "positive_class": 1,
+  "threshold": 0.5,
+  "id_column": "customerID",
+  "target_column": "Churn",
+  "first_features": ["tenure", "MonthlyCharges"],
+  "numeric_features": ["tenure", "MonthlyCharges", "TotalCharges"],
+  "categorical_features": ["Contract", "InternetService", "PaymentMethod"],
+  "split": {
+    "held_out_fraction": 0.4,
+    "validation_fraction_of_held_out": 0.5
+  },
+  "selection": {
+    "metric": "average_precision",
+    "higher_is_better": true,
+    "tie_tolerance": 0.005,
+    "simplicity_order": ["logistic_regression", "decision_tree", "random_forest"],
+    "justification": "About 26.5% of customers churn. Accuracy treats a model that always predicts No as strong, so it is not the selection metric. Average precision ranks customers by the score of Churn=Yes. It is fixed before looking at candidate scores. If learned models fall within 0.005 average precision of the best score, the simplest of those models is kept."
+  },
+  "preprocessing": {
+    "numeric_imputation": "median",
+    "numeric_scaling": "standard",
+    "categorical_imputation": "most_frequent",
+    "categorical_encoding": "one_hot",
+    "unknown_category": "ignore",
+    "total_charges": "Whitespace-only values become missing. Any other non-numeric token raises. The original CSV is not modified."
+  }
+}

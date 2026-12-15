@@ -1,0 +1,78 @@
+{
+  "features": [
+    "tenure",
+    "MonthlyCharges"
+  ],
+  "positive_class": 1,
+  "positive_label": "Yes",
+  "threshold": 0.5,
+  "baseline_fitted_on": "training labels only",
+  "validation_only": true,
+  "logistic_regression": {
+    "threshold": 0.5,
+    "score_api": "predict_proba",
+    "positive_class": 1,
+    "accuracy": 0.782825,
+    "precision": 0.642857,
+    "recall": 0.409091,
+    "f1": 0.5,
+    "average_precision": 0.598562,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "rows": "true class",
+      "columns": "predicted class",
+      "label_meaning": {
+        "0": "Churn=No",
+        "1": "Churn=Yes (positive class)"
+      },
+      "values": [
+        [
+          950,
+          85
+        ],
+        [
+          221,
+          153
+        ]
+      ]
+    },
+    "fit_seconds": 0.021159
+  },
+  "majority_baseline": {
+    "threshold": 0.5,
+    "score_api": "predict_proba",
+    "positive_class": 1,
+    "accuracy": 0.734564,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "average_precision": 0.265436,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "rows": "true class",
+      "columns": "predicted class",
+      "label_meaning": {
+        "0": "Churn=No",
+        "1": "Churn=Yes (positive class)"
+      },
+      "values": [
+        [
+          1035,
+          0
+        ],
+        [
+          374,
+          0
+        ]
+      ]
+    },
+    "fit_seconds": 0.000743
+  },
+  "reading": "The majority baseline predicts the training majority class for every validation customer. High accuracy can sit next to a positive-class recall of 0. Only validation rows were scored."
+}

@@ -169,18 +169,77 @@ These are the decisions a reviewer will ask about.
 
 ## Git policy
 
-Commit `pyproject.toml`, `uv.lock`, `.python-version`, the package, the scripts, the tests, this README, `references/data_source.md`, `reports/data_overview.json`, and `evidence/tp01/`.
+Commit `pyproject.toml`, `uv.lock`, `.python-version`, the package, the scripts, the tests, this README, `references/data_source.md`, `reports/data_overview.json`, `reports/first_model.json`, `reports/model_comparison.json`, `reports/reload_check.json`, `models/selected_pipeline.joblib`, `models/training_record.json`, and `evidence/tp01/`.
 
-Do not commit `.venv/`, `.venv.before-recreation/`, `data/raw/telco.csv`, credentials, or future files under `models/`, `data/interim/`, and `data/processed/`.
+Do not commit `.venv/`, `.venv.before-recreation/`, `data/raw/telco.csv`, credentials, or derived tables under `data/interim/` and `data/processed/`.
 
-## What comes next
+## Train a model
 
-Training configuration will go in `configs/`. Unfitted preprocessing and the classifier will go in the importable package. Saved pipelines will go in `models/`. This inspection stays the check that the input file is still the pinned snapshot before that training runs.
+`Churn = Yes` is the positive class, coded as `1`. `customerID` is kept only to prove the splits do not overlap. It is not a feature. The label is not a feature either.
+
+One command, from the repository root, repeats training:
+
+```sh
+uv run python scripts/train.py
+```
+
+The settings are in `configs/train.json`. The seed is 42. The split is stratified: 40% is held out, then that half is split into validation and test, which is about 60/20/20. On this snapshot that is 4,225 / 1,409 / 1,409 customers. The same allocation is reused for every candidate. The test customers are stored and are not scored while a model is being chosen.
+
+### First model
+
+The first learned model uses only `tenure` and `MonthlyCharges`, plus a majority-class `DummyClassifier` fitted on the training labels. On validation, always predicting `No` is right on 1,035 of 1,409 rows (accuracy 0.735) and finds 0 of the 374 churners. The two-feature logistic regression reaches accuracy 0.783 and recall 0.409. High accuracy and a failure to find churners can happen together. Details are in `reports/first_model.json`. The confusion matrices use labels `[0, 1]`: rows are the true class, columns are the predicted class, and `1` means `Churn = Yes`.
+
+### Shared pipeline
+
+The comparison uses six raw columns. `src/telco_churn/parsing.py` converts them before the pipeline, at training and at inference:
+
+- `tenure` and `MonthlyCharges` must already be numeric.
+- Whitespace-only `TotalCharges` become missing. Any other non-numeric token raises. The original CSV is not edited.
+
+`build_pipeline` returns an unfitted scikit-learn `Pipeline`. It does not read data. One `fit` on the training rows learns:
+
+- numeric branch: median imputation, then standard scaling
+- categorical branch: most-frequent imputation, then one-hot encoding
+
+A category that was absent from training is encoded as zeros (`handle_unknown="ignore"`). Prediction still returns a score. That score is not evidence the model understands the new category. A missing required column raises `FeatureSchemaError` instead of guessing.
+
+Validation and new customers reuse the fitted medians, scales, and categories. Fitting those steps on validation data would leak. A pipeline does not prevent that if it is fitted on the wrong rows.
+
+### Comparison and choice
+
+The selection metric was fixed in `configs/train.json` before the scores were read. It is validation average precision of the positive class. Accuracy is reported and is not used to choose, because the majority baseline already scores 0.735 while its positive-class recall is 0. Precision, recall, and F1 use the fixed threshold 0.5. Scores come from `predict_proba` for class `1`. A score of 0.8 is not treated as a calibrated 80% risk.
+
+Every candidate gets a new pipeline and the same six columns. The validation results are in `reports/model_comparison.json`:
+
+| Model | Average precision | Recall at 0.5 | Accuracy |
+|---|---:|---:|---:|
+| Majority baseline | 0.265 | 0.000 | 0.735 |
+| Logistic regression | 0.647 | 0.529 | 0.804 |
+| Decision tree, depth 4 | 0.610 | 0.452 | 0.787 |
+| Random forest, 100 trees, depth 6 | 0.665 | 0.484 | 0.801 |
+
+The random forest is the only learned model within 0.005 average precision of the best score, so it is saved. Logistic regression is simpler and is not within that band (0.647 versus 0.665). This does not prove that a forest is a better algorithm than the first two-feature logistic model: the feature set changed as well.
+
+### Predict with the saved artifact
+
+The fitted preprocessor and the forest are one file, `models/selected_pipeline.joblib`. The hash, seed, customer allocation, settings, metrics, and library versions are in `models/training_record.json`. Two files with the same name could still contain different models; the record's source hash and scikit-learn version say which artifact this one is.
+
+```sh
+uv run python scripts/predict.py --input batch.csv --output predictions.csv
+```
+
+`batch.csv` needs the six feature columns and may include `customerID`. It must not be required to include `Churn`. `scripts/predict.py` does not fit. A fresh process reproduced 25 validation scores with a maximum absolute difference of 0 (`reports/reload_check.json`).
+
+Saving the classifier without the imputer and encoder would not be enough. Those steps hold the training medians, the scales, and the category lists.
+
+### What is still out of scope
+
+No classmate has run this training. The TP01 handover was a clean run of the inspection only. The test set has not been used to pick or tune the model. The next exercise can add experiment tracking. Cross-validation and a separate threshold policy are not part of this run.
 
 ## Handover
 
 The setup commands were run in an empty directory, with no virtual environment and no CSV. The notes are in [evidence/tp01/handover.md](evidence/tp01/handover.md).
 
-That run used `uv run python -m pytest` because, on Windows, `uv run pytest` can hang before Python starts. The empty directory downloaded the pinned CSV, reproduced the inspection counts, and passed the 6 tests. A trained model is still not reproducible: there is no split, no pipeline, and no saved model.
+That run used `uv run python -m pytest` because, on Windows, `uv run pytest` can hang before Python starts. The empty directory downloaded the pinned CSV, reproduced the inspection counts, and passed the 6 tests. Training had not been added yet. The command and the saved pipeline are in the section above.
 
 The review question and the response are in [evidence/tp01/pull_request.md](evidence/tp01/pull_request.md). I completed this exercise alone, so that note is my own verification and answer, not a classmate's review. The pull request is `docs/project-onboarding` into `master`.
