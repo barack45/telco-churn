@@ -1,0 +1,214 @@
+{
+  "selection_metric": "average_precision",
+  "tie_tolerance": 0.005,
+  "test_set_used": false,
+  "rows": [
+    {
+      "model": "majority_baseline",
+      "learned": false,
+      "parameters": {
+        "constant": null,
+        "random_state": null,
+        "strategy": "most_frequent"
+      },
+      "threshold": 0.5,
+      "score_api": "predict_proba",
+      "positive_class": 1,
+      "accuracy": 0.734564,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.265436,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true class",
+        "columns": "predicted class",
+        "label_meaning": {
+          "0": "Churn=No",
+          "1": "Churn=Yes (positive class)"
+        },
+        "values": [
+          [
+            1035,
+            0
+          ],
+          [
+            374,
+            0
+          ]
+        ]
+      },
+      "fit_seconds": 0.022907
+    },
+    {
+      "model": "logistic_regression",
+      "learned": true,
+      "parameters": {
+        "alpha": 1.0,
+        "class_weight": null,
+        "fit_intercept": true,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "threshold": 0.5,
+      "score_api": "predict_proba",
+      "positive_class": 1,
+      "accuracy": 0.804116,
+      "precision": 0.66443,
+      "recall": 0.529412,
+      "f1": 0.589286,
+      "average_precision": 0.647466,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true class",
+        "columns": "predicted class",
+        "label_meaning": {
+          "0": "Churn=No",
+          "1": "Churn=Yes (positive class)"
+        },
+        "values": [
+          [
+            935,
+            100
+          ],
+          [
+            176,
+            198
+          ]
+        ]
+      },
+      "fit_seconds": 0.035624
+    },
+    {
+      "model": "decision_tree",
+      "learned": true,
+      "parameters": {
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 4,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "threshold": 0.5,
+      "score_api": "predict_proba",
+      "positive_class": 1,
+      "accuracy": 0.787083,
+      "precision": 0.640152,
+      "recall": 0.451872,
+      "f1": 0.529781,
+      "average_precision": 0.610394,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true class",
+        "columns": "predicted class",
+        "label_meaning": {
+          "0": "Churn=No",
+          "1": "Churn=Yes (positive class)"
+        },
+        "values": [
+          [
+            940,
+            95
+          ],
+          [
+            205,
+            169
+          ]
+        ]
+      },
+      "fit_seconds": 0.028963
+    },
+    {
+      "model": "random_forest",
+      "learned": true,
+      "parameters": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 6,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "threshold": 0.5,
+      "score_api": "predict_proba",
+      "positive_class": 1,
+      "accuracy": 0.800568,
+      "precision": 0.672862,
+      "recall": 0.483957,
+      "f1": 0.562986,
+      "average_precision": 0.665241,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "rows": "true class",
+        "columns": "predicted class",
+        "label_meaning": {
+          "0": "Churn=No",
+          "1": "Churn=Yes (positive class)"
+        },
+        "values": [
+          [
+            947,
+            88
+          ],
+          [
+            193,
+            181
+          ]
+        ]
+      },
+      "fit_seconds": 0.353491
+    }
+  ],
+  "selection": {
+    "selected_model": "random_forest",
+    "selection_metric": "average_precision",
+    "best_average_precision": 0.665241,
+    "selected_average_precision": 0.665241,
+    "tie_tolerance": 0.005,
+    "candidates_within_tolerance": [
+      "random_forest"
+    ],
+    "test_set_used": false,
+    "reason": "Selected random_forest on validation average precision. The best learned score is 0.665241. Models within 0.005 of that score are ['random_forest']. The simplest of them is kept. The test set was not used. This does not say the six-feature model beat the first two-feature logistic model by algorithm alone: the inputs also changed."
+  }
+}
