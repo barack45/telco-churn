@@ -148,3 +148,8 @@ def test_fresh_process_reload_matches_without_labels(tmp_path: Path) -> None:
     assert original["churn_prediction"].tolist() == loaded["churn_prediction"].tolist()
     assert (original["churn_score"] - loaded["churn_score"]).abs().max() <= 1e-6
     assert "fit(" not in (ROOT / "scripts" / "predict.py").read_text(encoding="utf-8")
+
+
+def test_registered_inference_script_does_not_train() -> None:
+    source = (ROOT / "scripts" / "predict_registered.py").read_text(encoding="utf-8")
+    assert ".fit(" not in source

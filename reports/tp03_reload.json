@@ -1,0 +1,10 @@
+{
+  "fresh_process": true,
+  "loaded_from": "models:/telco-churn@candidate",
+  "n_rows": 25,
+  "class_predictions_equal": true,
+  "max_absolute_score_difference": 0.0,
+  "tolerance": 1e-06,
+  "within_tolerance": true,
+  "command": "uv run python scripts/predict_registered.py --input reports/tp03_reload_batch.csv --output predictions.csv"
+}

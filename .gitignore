@@ -40,3 +40,13 @@ reports/reload_loaded_predictions.csv
 
 # Incomplete downloads
 *.partial
+
+# Local MLflow storage. The server recreates nothing by itself; these files
+# stay on the machine and are not the project source.
+mlflow.db
+mlflow.db-*
+mlartifacts/
+mlruns/
+reports/tp03_reload_batch.csv
+reports/tp03_reload_loaded.csv
+reports/tp03_reload_after_restart.csv

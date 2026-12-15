@@ -234,7 +234,33 @@ Saving the classifier without the imputer and encoder would not be enough. Those
 
 ### What is still out of scope
 
-No classmate has run this training. The TP01 handover was a clean run of the inspection only. The test set has not been used to pick or tune the model. The next exercise can add experiment tracking. Cross-validation and a separate threshold policy are not part of this run.
+No classmate has run this training. The TP01 handover was a clean run of the inspection only. The test set has not been used to pick or tune the model. Cross-validation and a separate threshold policy are not part of this run.
+
+## Track the runs with MLflow
+
+The same four candidates can be recorded on a local MLflow server. The server is not the training program. It only stores the records and shows them in a browser.
+
+In one terminal, from the repository root:
+
+```sh
+uv run mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlartifacts
+```
+
+Open http://127.0.0.1:5000. In a second terminal:
+
+```sh
+uv run python scripts/train.py --mlflow
+```
+
+The experiment name is `telco-churn-tp03`. Each candidate is its own run. A run stores the settings, the validation metrics, the Git commit, the CSV hash, the confusion matrix, and the fitted pipeline. `mlflow.db` holds those records. `mlartifacts/` holds the model files. Neither is committed. Receiving only the database is not enough to load the pipeline: the artifact files are also required, plus this project and the same library versions. The original CSV is identified by its SHA-256 and must be obtained separately. Two different customer allocations of that same CSV are distinguished by the SHA-256 of each split's customer IDs, stored in `provenance.json`.
+
+The chosen pipeline is registered as `telco-churn`. The alias `candidate` points at the selected version. Load it without training:
+
+```sh
+uv run python scripts/predict_registered.py --input batch.csv --output predictions.csv
+```
+
+The alias is a movable name, not a copy of the model. A Python process that has already loaded the model keeps that object if the alias later moves. Another load is required to see the new version. A classmate on another machine cannot use the local run ID or `http://127.0.0.1:5000` alone. They need the database, the artifact files, this code, and the CSV. The evidence for the recorded runs is in `reports/tp03_summary.md`.
 
 ## Handover
 

@@ -39,7 +39,7 @@
         ]
       ]
     },
-    "fit_seconds": 0.021159
+    "fit_seconds": 0.04903
   },
   "majority_baseline": {
     "threshold": 0.5,
@@ -72,7 +72,7 @@
         ]
       ]
     },
-    "fit_seconds": 0.000743
+    "fit_seconds": 0.005146
   },
   "reading": "The majority baseline predicts the training majority class for every validation customer. High accuracy can sit next to a positive-class recall of 0. Only validation rows were scored."
 }

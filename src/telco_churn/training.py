@@ -143,6 +143,8 @@ def run_training(
     config_path: Path,
     model_dir: Path,
     report_dir: Path,
+    track: bool = False,
+    tracking_uri: str = "http://127.0.0.1:5000",
 ) -> dict[str, Any]:
     """Run the full TP02 workflow from the pinned CSV and the fixed config."""
     config = load_config(config_path)
@@ -193,7 +195,51 @@ def run_training(
     x_valid = parse_model_frame(valid_df, model_features)
     rows = []
     fitted: dict[str, Any] = {}
+    run_names = {
+        "majority_baseline": "baseline-most-frequent",
+        "logistic_regression": "logistic-default",
+        "decision_tree": "tree-depth4",
+        "random_forest": "forest-depth6",
+    }
+    if track:
+        from telco_churn.tracking import (
+            allocation_fingerprint,
+            code_identity,
+            configure_tracking,
+            log_candidate,
+        )
+
+        configure_tracking(tracking_uri)
+        identity = code_identity()
+        fingerprints = {
+            "train": allocation_fingerprint(train_df[id_column].astype(str).tolist()),
+            "validation": allocation_fingerprint(valid_df[id_column].astype(str).tolist()),
+            "test": allocation_fingerprint(test_df[id_column].astype(str).tolist()),
+        }
     for name, estimator, learned in _candidate_estimators(seed):
+        if track:
+            outcome = log_candidate(
+                run_name=run_names[name],
+                model_name=name,
+                estimator=estimator,
+                pipeline=build_pipeline(estimator, numeric_features, categorical_features),
+                x_train=x_train,
+                y_train=y_train,
+                x_valid=x_valid,
+                y_valid=y_valid,
+                train_df=train_df,
+                valid_df=valid_df,
+                threshold=threshold,
+                seed=seed,
+                data_sha256=digest,
+                identity=identity,
+                split_fingerprints=fingerprints,
+                fit_and_score=_fit_and_score,
+                round_metrics=_round_metrics,
+            )
+            rows.append(outcome["row"])
+            fitted[name] = outcome["pipeline"]
+            continue
         candidate = build_pipeline(estimator, numeric_features, categorical_features)
         metrics = _fit_and_score(candidate, x_train, y_train, x_valid, y_valid, threshold)
         rows.append(
@@ -288,7 +334,84 @@ def run_training(
     _write_json(report_dir / "reload_check.json", reload_report)
     if not reload_report["within_tolerance"]:
         raise RuntimeError(f"Reloaded predictions differ from the original pipeline: {reload_report}")
+    if track:
+        from telco_churn.tracking import register_selected
+
+        selected_row = next(row for row in rows if row["model"] == selected_name)
+        registry = register_selected(selected_row["model_uri"])
+        registry["source_run_id"] = selected_row["run_id"]
+        registry["run_name"] = selected_row["run_name"]
+        record["mlflow"] = {
+            "tracking_uri": tracking_uri,
+            "experiment": "telco-churn-tp03",
+            "registry": registry,
+            "runs": [
+                {
+                    "model": row["model"],
+                    "run_name": row["run_name"],
+                    "run_id": row["run_id"],
+                    "model_uri": row["model_uri"],
+                    "val_average_precision": row["average_precision"],
+                    "val_precision": row["precision"],
+                    "val_recall": row["recall"],
+                    "val_f1": row["f1"],
+                }
+                for row in rows
+            ],
+        }
+        _write_json(metadata_path, record)
+        _write_json(report_dir / "tp03_runs.json", record["mlflow"])
+        agreement = _registered_reload_check(selected, valid_df.head(25), report_dir, tracking_uri)
+        _write_json(report_dir / "tp03_reload.json", agreement)
+        if not agreement["within_tolerance"]:
+            raise RuntimeError(f"Registered model predictions differ: {agreement}")
+        record["mlflow"]["registered_reload"] = agreement
     return record
+
+
+def _registered_reload_check(
+    pipeline,
+    batch: pd.DataFrame,
+    report_dir: Path,
+    tracking_uri: str,
+) -> dict[str, Any]:
+    """Score the same rows here and in a new process that loads the alias."""
+    from telco_churn.prediction import score_frame
+
+    original = score_frame(pipeline, batch)
+    input_path = report_dir / "tp03_reload_batch.csv"
+    loaded_path = report_dir / "tp03_reload_loaded.csv"
+    batch.to_csv(input_path, index=False)
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(Path("scripts") / "predict_registered.py"),
+            "--tracking-uri",
+            tracking_uri,
+            "--input",
+            str(input_path),
+            "--output",
+            str(loaded_path),
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if completed.returncode != 0:
+        raise RuntimeError(completed.stderr.strip() or completed.stdout.strip())
+    loaded = pd.read_csv(loaded_path)
+    class_equal = original["churn_prediction"].tolist() == loaded["churn_prediction"].tolist()
+    score_gap = float((original["churn_score"] - loaded["churn_score"]).abs().max())
+    return {
+        "fresh_process": True,
+        "loaded_from": "models:/telco-churn@candidate",
+        "n_rows": int(len(original)),
+        "class_predictions_equal": class_equal,
+        "max_absolute_score_difference": score_gap,
+        "tolerance": 1e-6,
+        "within_tolerance": class_equal and score_gap <= 1e-6,
+        "command": "uv run python scripts/predict_registered.py --input reports/tp03_reload_batch.csv --output predictions.csv",
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -297,6 +420,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--model-dir", type=Path, default=Path("models"))
     parser.add_argument("--report-dir", type=Path, default=Path("reports"))
+    parser.add_argument("--mlflow", action="store_true", help="Record each candidate on the local MLflow server.")
+    parser.add_argument("--tracking-uri", default="http://127.0.0.1:5000")
     args = parser.parse_args(argv)
     if not args.source.is_file():
         print(
@@ -305,7 +430,14 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
     try:
-        record = run_training(args.source, args.config, args.model_dir, args.report_dir)
+        record = run_training(
+            args.source,
+            args.config,
+            args.model_dir,
+            args.report_dir,
+            track=args.mlflow,
+            tracking_uri=args.tracking_uri,
+        )
     except (OSError, ValueError, RuntimeError) as exc:
         print(exc, file=sys.stderr)
         return 1
@@ -314,4 +446,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Selected {chosen} with validation average precision {score:.6f}.")
     print("Wrote models/selected_pipeline.joblib")
     print("Wrote reports/model_comparison.json")
+    if "mlflow" in record:
+        registry = record["mlflow"]["registry"]
+        print(f"Run ID: {registry['source_run_id']}")
+        print(f"Model URI: {registry['model_uri']}")
+        print(f"Registered: {registry['registered_name']} version {registry['version']} alias {registry['alias']}")
     return 0
