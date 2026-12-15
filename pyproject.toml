@@ -5,6 +5,7 @@ description = "Reproducible inspection of the IBM Telco customer churn snapshot.
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "mlflow>=3,<4",
     "pandas>=3.1.2",
     "scikit-learn>=1.10.0",
 ]
