@@ -5,10 +5,11 @@
   "rows": [
     {
       "model": "majority_baseline",
+      "run_name": "baseline-most-frequent",
+      "run_id": "4b4a2fd43557491cb80e476bb3818b2a",
+      "model_uri": "models:/m-42cf704982f045f8b16c04d03042da7c",
       "learned": false,
       "parameters": {
-        "constant": null,
-        "random_state": null,
         "strategy": "most_frequent"
       },
       "threshold": 0.5,
@@ -41,14 +42,16 @@
           ]
         ]
       },
-      "fit_seconds": 0.022907
+      "fit_seconds": 0.207646
     },
     {
       "model": "logistic_regression",
+      "run_name": "logistic-default",
+      "run_id": "a927ff5e5ef5472b956202ee72de5041",
+      "model_uri": "models:/m-054400ee0977409abbd2fe813125e7a6",
       "learned": true,
       "parameters": {
         "alpha": 1.0,
-        "class_weight": null,
         "fit_intercept": true,
         "l1_ratio": 0.0,
         "max_iter": 1000,
@@ -88,24 +91,22 @@
           ]
         ]
       },
-      "fit_seconds": 0.035624
+      "fit_seconds": 0.033466
     },
     {
       "model": "decision_tree",
+      "run_name": "tree-depth4",
+      "run_id": "f9ad9eb34195440e8407ae1344f2676c",
+      "model_uri": "models:/m-fe1588c59ce44006a65631fa1cf1948c",
       "learned": true,
       "parameters": {
-        "categorical_features": null,
         "ccp_alpha": 0.0,
-        "class_weight": null,
         "criterion": "gini",
         "max_depth": 4,
-        "max_features": null,
-        "max_leaf_nodes": null,
         "min_impurity_decrease": 0.0,
         "min_samples_leaf": 1,
         "min_samples_split": 2,
         "min_weight_fraction_leaf": 0.0,
-        "monotonic_cst": null,
         "random_state": 42,
         "splitter": "best"
       },
@@ -139,26 +140,24 @@
           ]
         ]
       },
-      "fit_seconds": 0.028963
+      "fit_seconds": 0.065263
     },
     {
       "model": "random_forest",
+      "run_name": "forest-depth6",
+      "run_id": "c885795e958248c9acee167d1f087bbf",
+      "model_uri": "models:/m-09d1e1aa1bc54ea8a3314be35e565f4c",
       "learned": true,
       "parameters": {
         "bootstrap": true,
-        "categorical_features": null,
         "ccp_alpha": 0.0,
-        "class_weight": null,
         "criterion": "gini",
         "max_depth": 6,
         "max_features": "sqrt",
-        "max_leaf_nodes": null,
-        "max_samples": null,
         "min_impurity_decrease": 0.0,
         "min_samples_leaf": 1,
         "min_samples_split": 2,
         "min_weight_fraction_leaf": 0.0,
-        "monotonic_cst": null,
         "n_estimators": 100,
         "n_jobs": 1,
         "oob_score": false,
@@ -196,7 +195,7 @@
           ]
         ]
       },
-      "fit_seconds": 0.353491
+      "fit_seconds": 0.327199
     }
   ],
   "selection": {

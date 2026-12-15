@@ -49,3 +49,4 @@ mlartifacts/
 mlruns/
 reports/tp03_reload_batch.csv
 reports/tp03_reload_loaded.csv
+reports/tp03_reload_after_restart.csv

@@ -1,0 +1,55 @@
+{
+  "tracking_uri": "http://127.0.0.1:5000",
+  "experiment": "telco-churn-tp03",
+  "registry": {
+    "registered_name": "telco-churn",
+    "version": "1",
+    "alias": "candidate",
+    "model_uri": "models:/m-09d1e1aa1bc54ea8a3314be35e565f4c",
+    "alias_uri": "models:/telco-churn@candidate",
+    "source_run_id": "c885795e958248c9acee167d1f087bbf",
+    "run_name": "forest-depth6"
+  },
+  "runs": [
+    {
+      "model": "majority_baseline",
+      "run_name": "baseline-most-frequent",
+      "run_id": "4b4a2fd43557491cb80e476bb3818b2a",
+      "model_uri": "models:/m-42cf704982f045f8b16c04d03042da7c",
+      "val_average_precision": 0.265436,
+      "val_precision": 0.0,
+      "val_recall": 0.0,
+      "val_f1": 0.0
+    },
+    {
+      "model": "logistic_regression",
+      "run_name": "logistic-default",
+      "run_id": "a927ff5e5ef5472b956202ee72de5041",
+      "model_uri": "models:/m-054400ee0977409abbd2fe813125e7a6",
+      "val_average_precision": 0.647466,
+      "val_precision": 0.66443,
+      "val_recall": 0.529412,
+      "val_f1": 0.589286
+    },
+    {
+      "model": "decision_tree",
+      "run_name": "tree-depth4",
+      "run_id": "f9ad9eb34195440e8407ae1344f2676c",
+      "model_uri": "models:/m-fe1588c59ce44006a65631fa1cf1948c",
+      "val_average_precision": 0.610394,
+      "val_precision": 0.640152,
+      "val_recall": 0.451872,
+      "val_f1": 0.529781
+    },
+    {
+      "model": "random_forest",
+      "run_name": "forest-depth6",
+      "run_id": "c885795e958248c9acee167d1f087bbf",
+      "model_uri": "models:/m-09d1e1aa1bc54ea8a3314be35e565f4c",
+      "val_average_precision": 0.665241,
+      "val_precision": 0.672862,
+      "val_recall": 0.483957,
+      "val_f1": 0.562986
+    }
+  ]
+}
