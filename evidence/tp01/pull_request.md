@@ -1,8 +1,9 @@
 # Pull request: Document the clean-directory handover
 
 Branch: `docs/project-onboarding`
+Base: `master`
 
-This file is the pull request text. GitHub CLI is not logged in, so the request was not opened on a remote. The commits are local.
+I completed TP01 alone. I was absent from the class and I have no partner for this exercise. The verification, the review question, and the response below are mine. They are not a review written by another student. The handover recorded in `evidence/tp01/handover.md` is a clean-directory run on this machine, not a run by another pair.
 
 ## Summary
 
