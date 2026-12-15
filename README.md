@@ -183,4 +183,4 @@ The setup commands were run in an empty directory, with no virtual environment a
 
 That run used `uv run python -m pytest` because, on Windows, `uv run pytest` can hang before Python starts. The empty directory downloaded the pinned CSV, reproduced the inspection counts, and passed the 6 tests. A trained model is still not reproducible: there is no split, no pipeline, and no saved model.
 
-The review question and the response are in [evidence/tp01/pull_request.md](evidence/tp01/pull_request.md). GitHub CLI is not logged in on this machine, so the branch `docs/project-onboarding` is local until `gh auth login`.
+The review question and the response are in [evidence/tp01/pull_request.md](evidence/tp01/pull_request.md). I completed this exercise alone, so that note is my own verification and answer, not a classmate's review. The pull request is `docs/project-onboarding` into `master`.
