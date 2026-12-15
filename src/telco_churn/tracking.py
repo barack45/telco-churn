@@ -98,7 +98,11 @@ def log_candidate(
                 "categorical_imputation": "most_frequent",
                 "categorical_encoding": "one_hot",
                 "unknown_category": "ignore",
-                **{key: value for key, value in hyperparameters.items() if key not in {"random_state"}},
+                **{
+                    key: value
+                    for key, value in hyperparameters.items()
+                    if key not in {"random_state"}
+                },
             }
         )
         mlflow.set_tags(
@@ -168,7 +172,12 @@ def log_candidate(
             "parameters": hyperparameters,
             **rounded,
         }
-        return {"row": row, "pipeline": pipeline, "run_id": run.info.run_id, "model_uri": model_info.model_uri}
+        return {
+            "row": row,
+            "pipeline": pipeline,
+            "run_id": run.info.run_id,
+            "model_uri": model_info.model_uri,
+        }
 
 
 def register_selected(model_uri: str) -> dict[str, str]:

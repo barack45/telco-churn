@@ -24,8 +24,7 @@ def encode_target(series: pd.Series) -> pd.Series:
     unknown = sorted(labels - set(mapping))
     if unknown or bool(series.isna().any()):
         raise ValueError(
-            "Churn must contain only Yes and No. "
-            f"Unexpected values: {unknown or ['<missing>']}"
+            f"Churn must contain only Yes and No. Unexpected values: {unknown or ['<missing>']}"
         )
     return series.map(mapping).astype(int)
 
@@ -38,9 +37,7 @@ def parse_model_frame(frame: pd.DataFrame, feature_columns: list[str]) -> pd.Dat
     """
     missing = [column for column in feature_columns if column not in frame.columns]
     if missing:
-        raise FeatureSchemaError(
-            "Missing required feature(s): " + ", ".join(missing) + "."
-        )
+        raise FeatureSchemaError("Missing required feature(s): " + ", ".join(missing) + ".")
     parsed = frame.loc[:, list(feature_columns)].copy()
     for column in feature_columns:
         if column in {"tenure", "MonthlyCharges", "TotalCharges"}:

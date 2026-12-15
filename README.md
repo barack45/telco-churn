@@ -262,6 +262,28 @@ uv run python scripts/predict_registered.py --input batch.csv --output predictio
 
 The alias is a movable name, not a copy of the model. A Python process that has already loaded the model keeps that object if the alias later moves. Another load is required to see the new version. A classmate on another machine cannot use the local run ID or `http://127.0.0.1:5000` alone. They need the database, the artifact files, this code, and the CSV. The evidence for the recorded runs is in `reports/tp03_summary.md`.
 
+## Check behavior before sharing a change
+
+These checks protect the preprocessing and prediction contract. They do not choose a better model. Install the development tools, then run the commands from the repository root:
+
+```sh
+uv sync --locked
+uv run python -m pytest -q
+uv run ruff check src tests scripts
+uv run ruff format --check src tests scripts
+uv run python -m pytest -q --cov=telco_churn --cov-report=term-missing
+uv run pre-commit install
+uv run pre-commit run --all-files
+```
+
+On Windows, `uv run python -m pytest` is the reliable form. `uv run pytest` can hang before Python starts.
+
+`pytest` checks behavior: a missing feature is rejected, a missing charge and an unknown category still score, probability rows follow the class contract, and a saved pipeline predicts the same values after reload. The new tests use sixteen invented customers and do not read the Telco CSV or start MLflow.
+
+`ruff check` looks for unused imports, broken imports, and a small set of style errors. `ruff format --check` looks for layout only. Coverage lists lines the tests executed. An executed line is not proof that the result was correct. sklearn, pandas, and MLflow stay outside this coverage measurement.
+
+`pre-commit install` is local. A classmate who clones the repository still has to run it. The hooks run Ruff and trailing-whitespace checks. They do not train a model and they do not start MLflow. They can be skipped on a machine, so they do not replace a check that runs on the server. The notes are in [reports/tp04_summary.md](reports/tp04_summary.md).
+
 ## Handover
 
 The setup commands were run in an empty directory, with no virtual environment and no CSV. The notes are in [evidence/tp01/handover.md](evidence/tp01/handover.md).

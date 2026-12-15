@@ -10,9 +10,12 @@ wheels/
 .venv/
 .venv*/
 
-# Tool caches
+# Tool caches and coverage reports
 .pytest_cache/
 .ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
 
 # Secrets
 .env

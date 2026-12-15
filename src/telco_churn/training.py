@@ -333,7 +333,9 @@ def run_training(
     )
     _write_json(report_dir / "reload_check.json", reload_report)
     if not reload_report["within_tolerance"]:
-        raise RuntimeError(f"Reloaded predictions differ from the original pipeline: {reload_report}")
+        raise RuntimeError(
+            f"Reloaded predictions differ from the original pipeline: {reload_report}"
+        )
     if track:
         from telco_churn.tracking import register_selected
 
@@ -420,7 +422,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--model-dir", type=Path, default=Path("models"))
     parser.add_argument("--report-dir", type=Path, default=Path("reports"))
-    parser.add_argument("--mlflow", action="store_true", help="Record each candidate on the local MLflow server.")
+    parser.add_argument(
+        "--mlflow", action="store_true", help="Record each candidate on the local MLflow server."
+    )
     parser.add_argument("--tracking-uri", default="http://127.0.0.1:5000")
     args = parser.parse_args(argv)
     if not args.source.is_file():
@@ -450,5 +454,7 @@ def main(argv: list[str] | None = None) -> int:
         registry = record["mlflow"]["registry"]
         print(f"Run ID: {registry['source_run_id']}")
         print(f"Model URI: {registry['model_uri']}")
-        print(f"Registered: {registry['registered_name']} version {registry['version']} alias {registry['alias']}")
+        print(
+            f"Registered: {registry['registered_name']} version {registry['version']} alias {registry['alias']}"
+        )
     return 0

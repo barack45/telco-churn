@@ -16,11 +16,23 @@ inspect-telco = "telco_churn.dataset:main"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E4: import style. E7: statement style. E9: runtime syntax. F: pyflakes.
+# I: import order. The formatter is configured separately from these rules.
+select = ["E4", "E7", "E9", "F", "I"]
+
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
 ]
