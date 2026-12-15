@@ -176,3 +176,11 @@ Do not commit `.venv/`, `.venv.before-recreation/`, `data/raw/telco.csv`, creden
 ## What comes next
 
 Training configuration will go in `configs/`. Unfitted preprocessing and the classifier will go in the importable package. Saved pipelines will go in `models/`. This inspection stays the check that the input file is still the pinned snapshot before that training runs.
+
+## Handover
+
+The setup commands were run in an empty directory, with no virtual environment and no CSV. The notes are in [evidence/tp01/handover.md](evidence/tp01/handover.md).
+
+That run used `uv run python -m pytest` because, on Windows, `uv run pytest` can hang before Python starts. The empty directory downloaded the pinned CSV, reproduced the inspection counts, and passed the 6 tests. A trained model is still not reproducible: there is no split, no pipeline, and no saved model.
+
+The review question and the response are in [evidence/tp01/pull_request.md](evidence/tp01/pull_request.md). GitHub CLI is not logged in on this machine, so the branch `docs/project-onboarding` is local until `gh auth login`.
