@@ -46,8 +46,12 @@ def evaluate_scores(
         "score_api": "predict_proba",
         "positive_class": positive_class,
         "accuracy": float(accuracy_score(y_values, predicted)),
-        "precision": float(precision_score(y_values, predicted, pos_label=positive_class, zero_division=0)),
-        "recall": float(recall_score(y_values, predicted, pos_label=positive_class, zero_division=0)),
+        "precision": float(
+            precision_score(y_values, predicted, pos_label=positive_class, zero_division=0)
+        ),
+        "recall": float(
+            recall_score(y_values, predicted, pos_label=positive_class, zero_division=0)
+        ),
         "f1": float(f1_score(y_values, predicted, pos_label=positive_class, zero_division=0)),
         "average_precision": float(average_precision_score(y_values, scores)),
         "confusion_matrix": {
@@ -74,9 +78,7 @@ def select_learned_model(rows: list[dict], tolerance: float, simplicity_order: l
     if not learned:
         raise ValueError("No learned model is available to select.")
     best_score = max(float(row["average_precision"]) for row in learned)
-    eligible = [
-        row for row in learned if float(row["average_precision"]) >= best_score - tolerance
-    ]
+    eligible = [row for row in learned if float(row["average_precision"]) >= best_score - tolerance]
     rank = {name: index for index, name in enumerate(simplicity_order)}
     unknown = [row["model"] for row in eligible if row["model"] not in rank]
     if unknown:

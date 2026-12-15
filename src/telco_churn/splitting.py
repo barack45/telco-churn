@@ -45,7 +45,5 @@ def assert_disjoint_ids(splits: dict[str, pd.DataFrame], id_column: str) -> None
         for identifier in identifiers:
             previous = seen.get(identifier)
             if previous is not None:
-                raise ValueError(
-                    f"{id_column} {identifier} is in both {previous} and {name}."
-                )
+                raise ValueError(f"{id_column} {identifier} is in both {previous} and {name}.")
             seen[identifier] = name

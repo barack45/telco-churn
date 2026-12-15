@@ -37,7 +37,9 @@ def _frame(total_charges: list, contracts: list[str] | None = None) -> pd.DataFr
             "MonthlyCharges": [20.0 + index for index in range(n_rows)],
             "TotalCharges": total_charges,
             "Contract": contracts,
-            "InternetService": ["DSL" if index % 2 == 0 else "Fiber optic" for index in range(n_rows)],
+            "InternetService": [
+                "DSL" if index % 2 == 0 else "Fiber optic" for index in range(n_rows)
+            ],
             "PaymentMethod": ["Mailed check"] * n_rows,
             "Churn": ["No" if index % 2 == 0 else "Yes" for index in range(n_rows)],
         }

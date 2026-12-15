@@ -1,6 +1,6 @@
 """Score a CSV with the saved pipeline. This process does not train.
 
-    uv run python scripts/predict.py --input batch.csv --output predictions.csv
+uv run python scripts/predict.py --input batch.csv --output predictions.csv
 """
 
 from telco_churn.prediction import main
