@@ -100,7 +100,9 @@ def _observations(
 
 def inspect_dataframe(frame: pd.DataFrame, raw_text: pd.DataFrame) -> dict[str, Any]:
     """Summarise dimensions, the target, identifiers, blanks, and dtypes."""
-    missing_columns = [name for name in (CUSTOMER_ID_COLUMN, TARGET_COLUMN) if name not in frame.columns]
+    missing_columns = [
+        name for name in (CUSTOMER_ID_COLUMN, TARGET_COLUMN) if name not in frame.columns
+    ]
     if missing_columns:
         joined = ", ".join(missing_columns)
         raise ValueError(f"Snapshot is missing required column(s): {joined}")
@@ -225,8 +227,7 @@ def download_pinned_source(destination: Path) -> Path:
         digest = sha256_file(partial)
         if digest != EXPECTED_SHA256:
             raise ValueError(
-                "Refusing to keep the download. "
-                f"SHA-256 was {digest}, expected {EXPECTED_SHA256}."
+                f"Refusing to keep the download. SHA-256 was {digest}, expected {EXPECTED_SHA256}."
             )
         partial.replace(destination)
     except Exception:
@@ -283,7 +284,9 @@ def comparison_summary(before: dict[str, Any], after: dict[str, Any]) -> dict[st
             "Another computer can differ here while the data and package versions stay the same."
         )
     else:
-        notes.append("platform differs. That does not by itself mean the snapshot or the lock changed.")
+        notes.append(
+            "platform differs. That does not by itself mean the snapshot or the lock changed."
+        )
     return {
         "data_and_dependency_match": before_key == after_key,
         "compared_before": before_key,

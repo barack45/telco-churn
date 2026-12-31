@@ -1,0 +1,22 @@
+{
+  "labels": [
+    0,
+    1
+  ],
+  "rows": "true class",
+  "columns": "predicted class",
+  "label_meaning": {
+    "0": "Churn=No",
+    "1": "Churn=Yes (positive class)"
+  },
+  "values": [
+    [
+      1035,
+      0
+    ],
+    [
+      374,
+      0
+    ]
+  ]
+}

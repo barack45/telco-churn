@@ -1,0 +1,18 @@
+git : [WARNING] Unstaged files detected.
+Au caractère C:\Users\bciss\AppData\Local\Temp\ps-script-503d11bc-c9da-4a92-8cdf-4228229c8d5a.ps1:699 : 1
++ git -c user.name="bciss" -c user.email="bciss@local" commit -m "Prote ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WARNING] Unstaged files detected.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[INFO] Stashing unstaged files to C:\Users\bciss\.cache\pre-commit\patch1797330434-10464.
+ruff check...............................................................Passed
+ruff format..............................................................Failed
+- hook id: ruff-format
+- files were modified by this hook
+
+1 file reformatted, 13 files left unchanged
+
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+[INFO] Restored changes from C:\Users\bciss\.cache\pre-commit\patch1797330434-10464.

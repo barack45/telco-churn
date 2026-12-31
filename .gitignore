@@ -10,14 +10,21 @@ wheels/
 .venv/
 .venv*/
 
-# Tool caches
+# Tool caches and coverage reports
 .pytest_cache/
 .ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
 
 # Secrets
 .env
 *.pem
 credentials.json
+
+# Optional CA bundle for Docker builds on intercepting networks.
+certs/*.crt
+certs/*.pem
 
 # Original snapshot. Download it and verify the hash in references/data_source.md.
 data/raw/*
@@ -27,11 +34,31 @@ data/raw/*
 data/interim/
 data/processed/
 
-# Fitted pipelines and other serialized models (TP02 outputs, not source code).
-models/
+# Local model experiments stay out of Git. The selected pipeline and its
+# training record are the submitted artifact.
+models/*
+!models/selected_pipeline.joblib
+!models/training_record.json
+
+# Serving bundle exported from the numbered registry version. Rebuild it
+# with scripts/export_serving.py. The Docker image copies these files.
+artifacts/serving/*
+!artifacts/serving/README.md
 
 # Plots can be large. The inspection JSON report stays tracked on purpose.
 reports/figures/
+reports/reload_batch.csv
+reports/reload_loaded_predictions.csv
 
 # Incomplete downloads
 *.partial
+
+# Local MLflow storage. The server recreates nothing by itself; these files
+# stay on the machine and are not the project source.
+mlflow.db
+mlflow.db-*
+mlartifacts/
+mlruns/
+reports/tp03_reload_batch.csv
+reports/tp03_reload_loaded.csv
+reports/tp03_reload_after_restart.csv
