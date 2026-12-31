@@ -1,0 +1,57 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\bciss\Telco_churn
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.15.1, cov-7.1.0
+collected 1 item
+
+tests\test_input_contract.py F                                           [100%]
+
+================================== FAILURES ===================================
+____________ test_missing_charge_and_unknown_category_still_score _____________
+tests\test_input_contract.py:32: in test_missing_charge_and_unknown_category_still_score
+    scored = score_frame(fitted_pipeline, batch)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\telco_churn\prediction.py:26: in score_frame
+    predicted = pipeline.predict(features)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\pipeline.py:881: in predict
+    Xt = transform.transform(Xt)
+         ^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\utils\_set_output.py:321: in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\compose\_column_transformer.py:1070: in transform
+    Xs = self._call_func_on_transformers(
+.venv\Lib\site-packages\sklearn\compose\_column_transformer.py:883: in _call_func_on_transformers
+    return Parallel(n_jobs=self.n_jobs)(jobs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\utils\parallel.py:93: in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\joblib\parallel.py:2012: in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+.venv\Lib\site-packages\joblib\parallel.py:1940: in _get_sequential_output
+    res = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\utils\parallel.py:186: in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\pipeline.py:1657: in _transform_one
+    res = transformer.transform(X, **params["transform"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\pipeline.py:1213: in transform
+    Xt = transform.transform(Xt, **routed_params[name].transform)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\utils\_set_output.py:321: in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sklearn\preprocessing\_encoders.py:1042: in transform
+    X_int, X_mask = self._transform(
+.venv\Lib\site-packages\sklearn\preprocessing\_encoders.py:223: in _transform
+    raise ValueError(msg)
+E   ValueError: Found unknown categories ['Lifetime'] in column 0 during transform
+=========================== short test summary info ===========================
+FAILED tests/test_input_contract.py::test_missing_charge_and_unknown_category_still_score
+============================== 1 failed in 0.85s ==============================
