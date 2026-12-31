@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: telco-churn
+spec:
+  type: ClusterIP
+  selector:
+    app: telco-churn
+  ports:
+    - port: 80
+      targetPort: http
