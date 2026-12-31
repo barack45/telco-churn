@@ -22,6 +22,10 @@ htmlcov/
 *.pem
 credentials.json
 
+# Optional CA bundle for Docker builds on intercepting networks.
+certs/*.crt
+certs/*.pem
+
 # Original snapshot. Download it and verify the hash in references/data_source.md.
 data/raw/*
 !data/raw/.gitkeep
@@ -35,6 +39,11 @@ data/processed/
 models/*
 !models/selected_pipeline.joblib
 !models/training_record.json
+
+# Serving bundle exported from the numbered registry version. Rebuild it
+# with scripts/export_serving.py. The Docker image copies these files.
+artifacts/serving/*
+!artifacts/serving/README.md
 
 # Plots can be large. The inspection JSON report stays tracked on purpose.
 reports/figures/

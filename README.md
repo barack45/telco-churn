@@ -294,6 +294,41 @@ The same workflow also runs `pip-audit` on the installed environment, including 
 
 A pre-commit hook can be skipped on a laptop. The GitHub check runs on the pull request itself, from a clean checkout, so a teammate can see the same result. The evidence is in [reports/tp05_summary.md](reports/tp05_summary.md).
 
+## Serve the selected model
+
+A classmate can run the numbered TP03 pipeline without the notebook and without the MLflow server. The service loads a local joblib bundle once at startup. It does not fit a model and it does not resolve the `candidate` alias.
+
+Prerequisites: uv, the locked environment, and either a local export of the serving bundle or Docker. The serving files are not committed.
+
+Start the TP03 tracking server, then export the numbered version:
+
+```sh
+uv run python scripts/export_serving.py
+```
+
+That command resolves `candidate` to version `1`, loads `models:/telco-churn/1`, and writes `artifacts/serving/pipeline.joblib` and `artifacts/serving/model_info.json`. The source run is `c885795e958248c9acee167d1f087bbf`. Class `1` is at index `1` in `classes_`.
+
+Run the API from the repository root:
+
+```sh
+uv run --locked uvicorn telco_churn.api:app --host 127.0.0.1 --port 8000
+```
+
+`GET /health` returns the loaded version. `POST /predict` accepts the six TP02 fields in `examples/customer.json` and returns the class-1 probability. `TotalCharges` may be JSON `null`. A missing field returns HTTP 422.
+
+Build and run the image from the repository root, after the export:
+
+```sh
+docker build -t telco-churn-api:v1 .
+docker run --rm --name telco-tp06 -p 127.0.0.1:8001:8000 telco-churn-api:v1
+```
+
+The image uses `python:3.12-slim` and uv `0.13.12`, both pinned by digest. Inside the container, Uvicorn binds to `0.0.0.0:8000` so Docker can forward traffic to the process. The published port is limited to host loopback `127.0.0.1:8001`. The model is copied into the image. The container does not mount the host model directory and does not need MLflow.
+
+If `uv sync` fails during the image build with `UnknownIssuer`, the network is intercepting TLS. Export the local trusted roots to `certs/extra-ca.crt` and rebuild. That file stays off Git. Certificate verification remains enabled.
+
+The recorded probabilities and image ID are in [reports/tp06_summary.md](reports/tp06_summary.md).
+
 ## Handover
 
 The setup commands were run in an empty directory, with no virtual environment and no CSV. The notes are in [evidence/tp01/handover.md](evidence/tp01/handover.md).
