@@ -347,6 +347,29 @@ On this Windows machine, Ubuntu is not installed and Norton Web/Mail Shield repl
 
 The recorded node, image IDs, Pod replacement, and rollback are in [reports/tp07_summary.md](reports/tp07_summary.md).
 
+## Observe the API with logs, Prometheus, and Grafana
+
+TP08 keeps the TP07 cluster, the `telco-churn-api:v1` image, `deploy/deployment.yaml`, `deploy/service.yaml`, and `examples/customer.json`. A lab observer sits in front of the API. It forwards `POST /predict`, writes a JSON access log with a request ID, and exposes Prometheus metrics. Grafana reads those metrics.
+
+The official `TP08_Observability_Starter.zip` was not available on this machine or on Moodle. `tp08-observability-starter/` reconstructs that lab contract from the TP08 brief.
+
+On this Windows machine, host `kubectl port-forward` cannot complete TLS because Norton replaces the cluster certificate. Recreate the kind cluster with the extra port mappings, then load the v1 image:
+
+```sh
+kind create cluster --name telco-lab --config tp08-observability-starter/kind-config.yaml
+kind load docker-image telco-churn-api:v1 --name telco-lab
+```
+
+Apply the API and the monitoring stack in namespace `telco-tp08-obs`. Host traffic uses `http://127.0.0.1:8004`. Grafana uses `http://127.0.0.1:3000`. Cluster commands on this machine use `docker exec telco-lab-control-plane kubectl`.
+
+```sh
+uv run python tp08-observability-starter/traffic.py baseline --sample examples/customer.json
+uv run python tp08-observability-starter/traffic.py mixed --sample examples/customer.json
+uv run python tp08-observability-starter/traffic.py slow --sample examples/customer.json
+```
+
+The mixed phase omits `Contract` on every fourth request. The slow phase adds 400 ms inside the observer. The recorded charts, request IDs, and diagnosis are in [reports/tp08_observability.md](reports/tp08_observability.md).
+
 ## Handover
 
 The setup commands were run in an empty directory, with no virtual environment and no CSV. The notes are in [evidence/tp01/handover.md](evidence/tp01/handover.md).
