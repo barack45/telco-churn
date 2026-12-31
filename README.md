@@ -284,6 +284,16 @@ On Windows, `uv run python -m pytest` is the reliable form. `uv run pytest` can 
 
 `pre-commit install` is local. A classmate who clones the repository still has to run it. The hooks run Ruff and trailing-whitespace checks. They do not train a model and they do not start MLflow. They can be skipped on a machine, so they do not replace a check that runs on the server. The notes are in [reports/tp04_summary.md](reports/tp04_summary.md).
 
+## Run the same checks on GitHub
+
+`.github/workflows/ci.yml` repeats the lint, format, and test checks on a pull request or a push to `master`. The runner uses Python 3.12 and `uv sync --locked`. It does not need the Telco CSV or a MLflow server. The tests use the synthetic fixtures from TP04.
+
+The same workflow also runs `pip-audit` on the installed environment, including development tools. A separate job downloads Gitleaks 8.30.1, checks the published SHA-256, and scans the checked-out files with matches redacted. That scan looks at the current files. It does not prove that earlier commits are free of a secret.
+
+`.github/dependabot.yml` asks for weekly update proposals for the uv lockfile and the workflow actions. Dependabot evaluates that file after it is on `master`. An update pull request is reviewed by reading the version change and waiting for these checks. It is not merged automatically.
+
+A pre-commit hook can be skipped on a laptop. The GitHub check runs on the pull request itself, from a clean checkout, so a teammate can see the same result. The evidence is in [reports/tp05_summary.md](reports/tp05_summary.md).
+
 ## Handover
 
 The setup commands were run in an empty directory, with no virtual environment and no CSV. The notes are in [evidence/tp01/handover.md](evidence/tp01/handover.md).
