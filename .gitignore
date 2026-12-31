@@ -21,6 +21,8 @@ htmlcov/
 .env
 *.pem
 credentials.json
+kubeconfig
+*.kubeconfig
 
 # Optional CA bundle for Docker builds on intercepting networks.
 certs/*.crt

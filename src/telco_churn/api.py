@@ -7,6 +7,7 @@ it does not contact MLflow.
 from __future__ import annotations
 
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -35,6 +36,7 @@ class CustomerRequest(BaseModel):
 class HealthResponse(BaseModel):
     status: str
     model_version: str
+    app_version: str
 
 
 class PredictResponse(BaseModel):
@@ -66,7 +68,11 @@ def create_app(serving_dir: Path | None = None) -> FastAPI:
     @app.get("/health", response_model=HealthResponse)
     def health(request: Request) -> HealthResponse:
         bundle = request.app.state.bundle
-        return HealthResponse(status="ok", model_version=bundle.model_version)
+        return HealthResponse(
+            status="ok",
+            model_version=bundle.model_version,
+            app_version=os.environ.get("TELCO_APP_VERSION", "v1"),
+        )
 
     @app.post("/predict", response_model=PredictResponse)
     def predict(payload: CustomerRequest, request: Request) -> PredictResponse:

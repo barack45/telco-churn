@@ -39,7 +39,11 @@ def test_health_and_predict_match_the_direct_pipeline(serving_dir: Path, fitted_
         prediction = client.post("/predict", json=CUSTOMER)
 
     assert health.status_code == 200
-    assert health.json() == {"status": "ok", "model_version": "synthetic-1"}
+    assert health.json() == {
+        "status": "ok",
+        "model_version": "synthetic-1",
+        "app_version": "v1",
+    }
     assert prediction.status_code == 200
     body = prediction.json()
     assert body["model_version"] == "synthetic-1"

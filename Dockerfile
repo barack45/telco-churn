@@ -7,11 +7,14 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121ee
 
 WORKDIR /app
 
+ARG TELCO_APP_VERSION=v1
+
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_SYSTEM_CERTS=1 \
     SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
     TELCO_SERVING_DIR=/app/artifacts/serving \
+    TELCO_APP_VERSION=${TELCO_APP_VERSION} \
     PATH="/app/.venv/bin:$PATH"
 
 # Optional local roots for networks that intercept TLS. The directory always

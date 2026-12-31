@@ -329,6 +329,24 @@ If `uv sync` fails during the image build with `UnknownIssuer`, the network is i
 
 The recorded probabilities and image ID are in [reports/tp06_summary.md](reports/tp06_summary.md).
 
+## Run the API on a local Kubernetes cluster
+
+TP07 keeps the TP06 model and adds a local kind cluster named `telco-lab`. The image tags `telco-churn-api:v1` and `telco-churn-api:v2` are application releases. Both contain model version `1`. `/health` also returns `app_version`, which is `v1` or `v2`.
+
+Build the two releases from the repository root, after exporting the serving bundle:
+
+```sh
+docker build -t telco-churn-api:v1 --build-arg TELCO_APP_VERSION=v1 .
+docker build -t telco-churn-api:v2 --build-arg TELCO_APP_VERSION=v2 .
+kind load docker-image telco-churn-api:v1 telco-churn-api:v2 --name telco-lab
+```
+
+The manifests are `deploy/deployment.yaml` and `deploy/service.yaml`. They omit the namespace so TP08 can reuse them. The Deployment asks for one replica, uses `imagePullPolicy: IfNotPresent`, and checks readiness with `GET /health`. The Service is ClusterIP on port 80 and forwards to the container port named `http`.
+
+On this Windows machine, Ubuntu is not installed and Norton Web/Mail Shield replaces the kind API certificate. Host `kubectl` therefore fails TLS verification. The same `kubectl` commands succeed inside the kind node, which does not go through that interceptor. Keep the cluster for TP08.
+
+The recorded node, image IDs, Pod replacement, and rollback are in [reports/tp07_summary.md](reports/tp07_summary.md).
+
 ## Handover
 
 The setup commands were run in an empty directory, with no virtual environment and no CSV. The notes are in [evidence/tp01/handover.md](evidence/tp01/handover.md).
