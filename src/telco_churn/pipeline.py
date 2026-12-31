@@ -37,7 +37,7 @@ def build_pipeline(
             ("imputer", SimpleImputer(strategy="most_frequent")),
             (
                 "encoder",
-                OneHotEncoder(handle_unknown="ignore", sparse_output=False),
+                OneHotEncoder(handle_unknown="error", sparse_output=False),
             ),
         ]
     )
